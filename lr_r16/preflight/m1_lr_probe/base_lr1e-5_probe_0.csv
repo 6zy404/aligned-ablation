@@ -1,0 +1,2 @@
+timestamp,tag,seed,universe,prefix,IC,ICIR,RankIC,RankICIR,lam,n_epoch,stopped_at_epoch,graph_level,shuffle_seed,row_normalize,self_loop,lam_trainable,graph_mode,swa_epochs,swa_IC,swa_RankIC,time_sec,weight_file
+2026-12-16 01:10:34,base_lr1e-5_probe,0,csi300,opensource,0.031501115118206906,0.1894205630303386,0.03963123002234413,0.23532597851347192,,1,0,,,,,,,0,,,82.59,model/csi300_opensource_base_lr1e-5_probe_0.pkl

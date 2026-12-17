@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Precision and projected seed budgets for plain and aligned ablations
+on the same 611 trading days. We used 16 seeds per arm. $\sigma_d$ denotes the sample
+standard deviation of paired RankIC differences in units of $10^{-3}$.
+We report the plain-to-aligned variance ratio with a pointwise
+Pitman--Morgan 95\% interval. This ratio estimates the relative number
+of seeds at equal standard error before rounding. Separately, $n$ is the projected number of seeds per arm
+for a RankIC difference of $0.002$ at 80\% power; in parentheses, the same projection at the
+endpoints of the chi-square 95\% interval of $\sigma_d$, searching from three seeds. This planning projection
+uses the unrounded sample SD and a two-sided paired $t$-test
+(noncentral $t$, $\alpha=0.05$, single comparison). The GRU and Transformer
+use 221 inputs. The calculation is in the replication package (\texttt{c03\_budget\_table.py}).}
+\label{tab:budget}
+\begin{tabular}{llrrrrr}
+\toprule
+& & \multicolumn{2}{c}{$\sigma_d$} & & \multicolumn{2}{c}{$n$ per arm} \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+Module (backbone) & Universe & Plain & Aligned & Variance ratio [95\% CI] & Plain & Aligned \\
+\midrule
+Industry graph (MASTER) & CSI300 & 7.19 & 1.03 & 48.4 [16.4, 142.7] & 104 (58--246) & 5 (4--8) \\
+ & CSI800 & 6.00 & 0.94 & 40.6 [14.1, 116.5] & 73 (41--172) & 5 (4--7) \\
+\addlinespace
+Capacity branch (MASTER) & CSI300 & 6.37 & 0.64 & 99.6 [34.7, 286.4] & 82 (46--193) & 4 (3--5) \\
+ & CSI800 & 5.37 & 0.62 & 75.0 [26.2, 215.1] & 59 (33--138) & 4 (3--5) \\
+\addlinespace
+Capacity branch (GRU) & CSI300 & 5.37 & 1.03 & 27.0 [9.2, 79.5] & 59 (33--138) & 5 (4--8) \\
+ & CSI800 & 4.16 & 0.64 & 42.5 [15.6, 115.6] & 36 (21--84) & 4 (3--5) \\
+\addlinespace
+Capacity branch (Transformer) & CSI300 & 2.13 & 0.23 & 82.5 [29.1, 233.8] & 12 (8--24) & 3 (3--3) \\
+ & CSI800 & 1.91 & 0.21 & 82.1 [27.6, 243.9] & 10 (7--20) & 3 (3--3) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,36 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Aligning one step at a time for a gated MLP adapter on CIFAR-10 (16 seeds per arm). Plain uses the ordinary construction and global dropout. Init aligns initial values, Stream isolates adapter dropout, and Full does both. (a) Final top-1 accuracy minus baseline ViT accuracy in percentage points (pp), with a 95\% $t$ interval for the mean and sample SD. $r$ correlates the two accuracies across seeds. $N_{80}$ is an order-of-magnitude planning projection of the paired seeds needed for 80\% power at $\Delta=0.2$ pp (two-sided paired $t$, $\alpha=0.05$). (b) Variance ratios with pointwise 95\% intervals from Pitman--Morgan test inversion. Holm adjusts the two-sided $p$-values over A--D. Readings use Holm $p<0.05$. The reference contrast lies outside the Holm family. We report its interval without a separate $p$-value.}
+\label{tab:vit}
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{(a) Paired differences with the baseline ViT} \\
+\midrule
+Arm & Mean (pp) & 95\% CI & SD (pp) & $r$ & $N_{80}$ \\
+\midrule
+Plain & $+0.095$ & $[-0.175, 0.365]$ & $0.507$ & $+0.088$ & 53 \\
+Init & $+0.138$ & $[-0.066, 0.341]$ & $0.382$ & $+0.231$ & 31 \\
+Stream & $+0.061$ & $[-0.174, 0.297]$ & $0.442$ & $+0.071$ & 41 \\
+Full & $+0.061$ & $[-0.143, 0.265]$ & $0.383$ & $+0.371$ & 31 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrcccl}
+\toprule
+\multicolumn{7}{l}{(b) Variance ratios of the paired differences} \\
+\midrule
+& Comparison & Ratio & 95\% CI & PM $p$ & Holm $p$ & Reading \\
+\midrule
+A & Plain / Init & $1.757$ & $[0.627, 4.920]$ & $0.274$ & $1$ & not detected \\
+B & Plain / Stream & $1.313$ & $[0.643, 2.680]$ & $0.436$ & $1$ & not detected \\
+C & Init / Full & $0.997$ & $[0.431, 2.306]$ & $0.995$ & $1$ & not detected \\
+D & Stream / Full & $1.335$ & $[0.503, 3.541]$ & $0.55$ & $1$ & not detected \\
+\addlinespace
+ & Plain / Full & $1.752$ & $[0.661, 4.645]$ & -- & -- & reference \\
+\bottomrule
+\end{tabular}
+\end{table}

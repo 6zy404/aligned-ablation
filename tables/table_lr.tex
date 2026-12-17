@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Pre-specified learning-rate experiment (16 seeds per arm and learning rate). B: baseline; P: plain same-seed extension; A: aligned extension. MASTER: industry graph on CSI300, mean RankIC over 611 test days, Adam, 25 epochs; the $10^{-5}$ rows are the runs of Table~\ref{tab:main}. ViT: gated MLP adapter on CIFAR-10, test accuracy, peak learning rate of AdamW with the original warm-up and cosine schedule, 30 epochs; the three ViT learning rates were trained on the same GPU model and PyTorch version (RTX 5090, PyTorch 2.9.1). The row marked $\dagger$ gives, for reference only, the original runs of Section~\ref{sec:vit} with the same code on another GPU model and PyTorch version (RTX PRO 6000, PyTorch 2.8); it is not part of the tests. With hardware and software fixed the runs are reproducible bit for bit, so the difference between the two $10^{-3}$ rows comes from the change of hardware and software, which perturbs the numerics of training like another random draw. Only the learning rate differs within a task. $r_P$, $r_A$: correlation across seeds of the extension's score with the baseline's, with a Fisher-$z$ 95\% interval for $r_A$. VR: $\mathrm{Var}(P-B)/\mathrm{Var}(A-B)$ with a Pitman--Morgan 95\% interval. Tests: difference of Fisher-$z$ transformed $r_A$, two-sided, Holm over H1 and H2.}
+\label{tab:lr}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrcc}
+\toprule
+Task & Learning rate & Baseline B & $r_P$ & $r_A$ [95\% CI] & VR [95\% CI] \\
+\midrule
+MASTER & $10^{-5}$ & 0.0694 & $-$0.28 & 0.97 [0.93, 0.99] & 48.4 [16.4, 142.7] \\
+ & $10^{-4}$ & 0.0356 & 0.22 & 0.45 [$-$0.05, 0.78] & 1.48 [0.67, 3.25] \\
+ & $10^{-3}$ & $-$0.0006 & 0.29 & 0.04 [$-$0.46, 0.53] & 1.27 [0.52, 3.08] \\
+\addlinespace
+ViT & $10^{-3}$ & 80.6\% & 0.59 & 0.20 [$-$0.33, 0.63] & 0.67 [0.27, 1.63] \\
+ & $3\times10^{-4}$ & 78.6\% & 0.28 & 0.82 [0.54, 0.93] & 3.95 [1.33, 11.8] \\
+ & $10^{-4}$ & 70.7\% & $-$0.05 & 0.95 [0.87, 0.98] & 28.7 [11.3, 72.8] \\
+ & $10^{-3}$$^\dagger$ & 80.6\% & 0.09 & 0.37 [$-$0.15, 0.73] & 1.75 [0.66, 4.65] \\
+\midrule
+\multicolumn{6}{l}{H1, MASTER, $r_A(10^{-5})>r_A(10^{-3})$: $\Delta z=2.13$ [1.36, 2.89], Holm $p=1.2\times10^{-7}$} \\
+\multicolumn{6}{l}{H2, ViT, $r_A(10^{-4})>r_A(10^{-3})$: $\Delta z=1.66$ [0.89, 2.43], Holm $p=2.3\times10^{-5}$} \\
+\bottomrule
+\end{tabular}
+\end{table}

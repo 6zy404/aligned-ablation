@@ -1,0 +1,9 @@
+.......................                                                  [100%]
+23 passed in 1.65s
+tool tests exit 0
+Frozen zero gate, aligned: {'n_equal': 4, 'n_different': 0, 'outputs_equal': True}
+Frozen zero gate, plain:   {'n_equal': 0, 'n_different': 4, 'outputs_equal': False}
+Variance of paired MSE differences over 16 seeds (E - B)
+  plain    0.00123529
+  aligned  1.01384e-06
+  plain / aligned = 1218.432  (95% CI 418.453, 3547.775)

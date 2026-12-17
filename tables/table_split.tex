@@ -1,0 +1,37 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Aligning one step at a time: the graph model against MASTER on CSI300 (16 seeds per arm, 611 days). Plain: neither step aligned (the plain design); Init: initial values aligned (steps~\ref{step:build}--\ref{step:restore}), the branch's dropout still on the global CUDA stream; Stream: built as in the plain design, the branch's dropout on a private generator (step~\ref{step:private}); Full: the aligned design. (a) $\sigma_d$: standard deviation of the per-seed difference from MASTER, in units of $10^{-3}$, with its chi-square 95\% interval; $r$: per-seed correlation of the arm with MASTER. (b) Ratios of the variances of the per-seed differences, with Pitman--Morgan 95\% intervals; Holm: adjusted $p$ over A--D; bootstrap: seed bootstrap 95\% percentile interval (5,000 resamples), a check only. For the 16 seed pairs, \emph{reduced} indicates Holm $p<0.05$ and \emph{not detected} indicates that this criterion was not met. The reference ratio is outside the Holm family. The five pointwise
+bootstrap intervals share 5,000 resamples of the paired seed indices from
+NumPy \texttt{default\_rng(20261013)}.}
+\label{tab:split}
+\begin{tabular}{lllcr}
+\toprule
+\multicolumn{5}{l}{(a) Paired differences with MASTER} \\
+\midrule
+Arm & Initial values & Branch dropout & $\sigma_d$ [95\% CI] & $r$ \\
+\midrule
+Plain & not aligned & global CUDA stream & 7.19 [5.31, 11.13] & $-$0.285 \\
+Init & aligned & global CUDA stream & 2.27 [1.68, 3.52] & +0.879 \\
+Stream & not aligned & private generator & 6.60 [4.87, 10.21] & $-$0.201 \\
+Full & aligned & private generator & 1.03 [0.76, 1.60] & +0.974 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+
+\begin{tabular}{llrcccl}
+\toprule
+\multicolumn{7}{l}{(b) Variance ratios of the paired differences} \\
+\midrule
+& Comparison & Ratio & 95\% CI & Holm $p$ & Bootstrap & Reading \\
+\midrule
+A & Plain / Init & 10.00 & [3.36, 29.79] & 0.00032 & [2.62, 32.23] & reduced \\
+B & Plain / Stream & 1.19 & [0.98, 1.45] & 0.079 & [1.06, 1.63] & not detected \\
+C & Init / Full & 4.84 & [1.68, 13.97] & 0.0091 & [1.92, 11.50] & reduced \\
+D & Stream / Full & 40.76 & [13.78, 120.53] & $5.0\times10^{-8}$ & [10.04, 120.71] & reduced \\
+\addlinespace
+& Plain / Full & 48.44 & [16.44, 142.72] & -- & [14.00, 137.12] & reference \\
+\bottomrule
+\end{tabular}
+\end{table}

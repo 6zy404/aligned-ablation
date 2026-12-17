@@ -1,0 +1,26 @@
+row,source_line,citation_key,runs_tex,spread_tex,test_tex,run_group
+1,25,xiao2026rankglu,5,yes,"paired $t$ (seeds); daily $t$, Wilcoxon, DM--HAC on one seed",5
+2,26,guo2026nystrom,5 / 10 / 4,yes,"TOST, paired $t$ (seed level)",5
+3,27,chen2026centering,3,yes,"Holm, TOST, block bootstrap over dates",3
+4,28,chen2026csi1000,3,yes,paired test (seeds); daily HAC,3
+5,29,dai2025griffinnet,5,no,none,5
+6,30,stockmamba2026,5,yes,paired $t$ on daily IC,5
+7,31,zhang2026crsp,1,time-series CI,MCS; bootstrap Sharpe tests,1 or NR
+8,32,kwiatkowski2025evaluating,n.r.,no,none,1 or NR
+9,33,lin2026lambdarankic,n.r.\ (10 in simulation),partly,none,1 or NR
+10,36,qlibbenchmarks,20,yes,none,>=20
+11,37,wang2025quantbench,n.r.\ (40+ in a diagnostic),partly,none,1 or NR
+12,38,pederzoli2026finbench,3,across years,none,3
+13,39,hu2025fintsb,n.r.,no,none,1 or NR
+14,64,gradzki2026unstable,20,yes,"paired/unpaired permutation, Holm",>=20
+15,65,saidd2026controlled,3,yes,Friedman; Wilcoxon with Holm; DM on two assets,3
+16,66,lin2026dependence,10 (averaged),time-series CI,"DM with Newey--West, Holm",10
+17,67,saly2026deep,"50, best 10 averaged",across years,HAC $t$ vs.\ passive,>=20
+18,68,kaczmarczyk2022backtesting,1 then 100,yes,none,>=20
+19,69,gu2020empirical,10 (averaged),no,"monthly DM (HAC), Bonferroni",10
+20,72,wang2026multilayer,n.r.,no,none,1 or NR
+21,73,li2022hypergraph,3,yes,none,3
+22,74,zhang2023dmmn,n.r.,across periods,none,1 or NR
+23,75,hao2024dhgcn,n.r.,no,none,1 or NR
+24,76,yang2024business,n.r.,no,none,1 or NR
+25,77,tang2024autoencoder,n.r.,no,none,1 or NR

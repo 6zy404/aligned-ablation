@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Two robustness checks for the blocks of Table~\ref{tab:budget} (16 seeds per arm, 611 days;
+SDs of RankIC across seeds in units of $10^{-3}$). Left: spread of each arm on its own.
+Marginal ratio: variance of the plain extension over that of the aligned extension, with the
+95\% interval and two-sided $p$-value of the Pitman--Morgan test for two variances measured on the
+same seeds. After Holm adjustment over the eight blocks all $p$-values are 1.00; Brown--Forsythe
+tests, which ignore the pairing, give $p\ge0.057$. Right: the plain-to-aligned variance ratio of
+the paired differences with seed-bootstrap 95\% intervals (10{,}000 resamples of the 16 seeds,
+percentile and BCa), which do not assume normality. Script \texttt{c08\_marginal\_bootstrap.py}.}
+\label{tab:marginal}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{SD of each arm} & \multicolumn{2}{c}{Marginal ratio} & \multicolumn{3}{c}{Ratio of paired-difference variances} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+Module (backbone) & Universe & Baseline & Plain & Aligned & [95\% CI] & $p$ & Ratio & Percentile & BCa \\
+\midrule
+Industry graph (MASTER) & CSI300 & 4.51 & 4.47 & 4.56 & 0.96 [0.33, 2.77] & 0.93 & 48.4 & [13.7, 142.1] & [14.5, 153.1] \\
+ & CSI800 & 4.94 & 6.76 & 5.07 & 1.78 [0.70, 4.48] & 0.21 & 40.6 & [17.9, 106.1] & [17.8, 105.8] \\
+\addlinespace
+Capacity branch (MASTER) & CSI300 & 4.51 & 4.31 & 4.30 & 1.00 [0.34, 2.98] & 1.00 & 99.6 & [29.4, 707.2] & [17.5, 468.8] \\
+ & CSI800 & 4.94 & 5.97 & 5.08 & 1.38 [0.55, 3.46] & 0.47 & 75.0 & [33.9, 179.7] & [31.1, 162.6] \\
+\addlinespace
+Capacity branch (GRU) & CSI300 & 4.47 & 2.91 & 4.39 & 0.44 [0.15, 1.31] & 0.14 & 27.0 & [10.2, 64.0] & [10.2, 63.7] \\
+ & CSI800 & 4.39 & 3.36 & 4.35 & 0.59 [0.23, 1.54] & 0.27 & 42.5 & [17.8, 94.3] & [17.6, 93.2] \\
+\addlinespace
+Capacity branch (Transformer) & CSI300 & 3.93 & 3.76 & 3.95 & 0.91 [0.51, 1.63] & 0.73 & 82.5 & [18.5, 207.9] & [21.1, 215.2] \\
+ & CSI800 & 3.27 & 3.29 & 3.27 & 1.01 [0.54, 1.91] & 0.97 & 82.1 & [33.1, 226.0] & [26.8, 191.7] \\
+\bottomrule
+\end{tabular}}
+\end{table}

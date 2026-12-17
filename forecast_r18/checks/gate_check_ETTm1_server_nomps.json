@@ -1,0 +1,182 @@
+{
+  "dataset": "ETTm1",
+  "seed": 0,
+  "epochs": 1,
+  "passed": true,
+  "runs": {
+    "B": {
+      "init_backbone_sha256": "f5496844fde012d0f4a615f3a91c7073cf523f30c80f972b17f0731be919e5fc",
+      "init_cpu_rng_sha256": "0aad8ba0e1539c08201f67a1a245b31ba4f44bc244920447801815a59803970c",
+      "data_order_sha256": "cb8ac1f3796eb6de67ebd46853a7ff941c880eec92c317c0f3e05d14c1ff9093",
+      "final_cuda_rng_sha256": "47ca17a24be0c7d468d4c4c0941581f30c8502b3e7181dcfbe1ba78e805a483d",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.34503025085379274,
+          "test_mse": 0.3241314903116852,
+          "test_mae": 0.3736845337679402,
+          "seconds": 7.052939809858799
+        }
+      ],
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch_version": "2.9.1+cu128",
+      "gate_final": null
+    },
+    "B_repeat": {
+      "init_backbone_sha256": "f5496844fde012d0f4a615f3a91c7073cf523f30c80f972b17f0731be919e5fc",
+      "init_cpu_rng_sha256": "0aad8ba0e1539c08201f67a1a245b31ba4f44bc244920447801815a59803970c",
+      "data_order_sha256": "cb8ac1f3796eb6de67ebd46853a7ff941c880eec92c317c0f3e05d14c1ff9093",
+      "final_cuda_rng_sha256": "47ca17a24be0c7d468d4c4c0941581f30c8502b3e7181dcfbe1ba78e805a483d",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.34503025085379274,
+          "test_mse": 0.3241314903116852,
+          "test_mae": 0.3736845337679402,
+          "seconds": 9.952327080070972
+        }
+      ],
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch_version": "2.9.1+cu128",
+      "gate_final": null
+    },
+    "A": {
+      "init_backbone_sha256": "f5496844fde012d0f4a615f3a91c7073cf523f30c80f972b17f0731be919e5fc",
+      "init_cpu_rng_sha256": "0aad8ba0e1539c08201f67a1a245b31ba4f44bc244920447801815a59803970c",
+      "data_order_sha256": "cb8ac1f3796eb6de67ebd46853a7ff941c880eec92c317c0f3e05d14c1ff9093",
+      "final_cuda_rng_sha256": "47ca17a24be0c7d468d4c4c0941581f30c8502b3e7181dcfbe1ba78e805a483d",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.34503025085379274,
+          "test_mse": 0.3241314903116852,
+          "test_mae": 0.3736845337679402,
+          "seconds": 12.075398333370686
+        }
+      ],
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch_version": "2.9.1+cu128",
+      "gate_final": 0.0
+    },
+    "P": {
+      "init_backbone_sha256": "2a92314228f5e0a92313a1dec70787f576a878f72abc1eada7299a9e6f1fdc56",
+      "init_cpu_rng_sha256": "ed6508c01a0adfb133f9fe683618a5965c35fafbb2285c3b76bd52ffe10afcbe",
+      "data_order_sha256": "cb8ac1f3796eb6de67ebd46853a7ff941c880eec92c317c0f3e05d14c1ff9093",
+      "final_cuda_rng_sha256": "2f83c0e51db973b0d82a5a8ffd97da269304e1825c767d1d75c31eeae1815a81",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.343961372696032,
+          "test_mse": 0.3269395358254012,
+          "test_mae": 0.37568904276358484,
+          "seconds": 11.013259880244732
+        }
+      ],
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch_version": "2.9.1+cu128",
+      "gate_final": 0.0
+    }
+  },
+  "comparisons": {
+    "B_repeat": {
+      "different_parameters": 0,
+      "different_buffers": 0,
+      "different_names": [],
+      "predictions_equal": true,
+      "init_backbone_sha256_equal": true,
+      "init_cpu_rng_sha256_equal": true,
+      "data_order_sha256_equal": true,
+      "final_cuda_rng_sha256_equal": true,
+      "parameter_names_equal": true,
+      "gpu_equal": true,
+      "torch_version_equal": true,
+      "metrics_equal": true,
+      "passed": true
+    },
+    "A": {
+      "different_parameters": 0,
+      "different_buffers": 0,
+      "different_names": [],
+      "predictions_equal": true,
+      "init_backbone_sha256_equal": true,
+      "init_cpu_rng_sha256_equal": true,
+      "data_order_sha256_equal": true,
+      "final_cuda_rng_sha256_equal": true,
+      "parameter_names_equal": true,
+      "gpu_equal": true,
+      "torch_version_equal": true,
+      "metrics_equal": true,
+      "passed": true
+    },
+    "P": {
+      "different_parameters": 41,
+      "different_buffers": 12,
+      "different_names": [
+        "pos",
+        "embed.weight",
+        "embed.bias",
+        "first.qkv.weight",
+        "first.qkv.bias",
+        "first.proj.weight",
+        "first.proj.bias",
+        "first.norm1.weight",
+        "first.norm1.bias",
+        "first.norm1.running_mean",
+        "first.norm1.running_var",
+        "first.ff.0.weight",
+        "first.ff.0.bias",
+        "first.ff.3.weight",
+        "first.ff.3.bias",
+        "first.norm2.weight",
+        "first.norm2.bias",
+        "first.norm2.running_mean",
+        "first.norm2.running_var",
+        "second.qkv.weight",
+        "second.qkv.bias",
+        "second.proj.weight",
+        "second.proj.bias",
+        "second.norm1.weight",
+        "second.norm1.bias",
+        "second.norm1.running_mean",
+        "second.norm1.running_var",
+        "second.ff.0.weight",
+        "second.ff.0.bias",
+        "second.ff.3.weight",
+        "second.ff.3.bias",
+        "second.norm2.weight",
+        "second.norm2.bias",
+        "second.norm2.running_mean",
+        "second.norm2.running_var",
+        "third.qkv.weight",
+        "third.qkv.bias",
+        "third.proj.weight",
+        "third.proj.bias",
+        "third.norm1.weight",
+        "third.norm1.bias",
+        "third.norm1.running_mean",
+        "third.norm1.running_var",
+        "third.ff.0.weight",
+        "third.ff.0.bias",
+        "third.ff.3.weight",
+        "third.ff.3.bias",
+        "third.norm2.weight",
+        "third.norm2.bias",
+        "third.norm2.running_mean",
+        "third.norm2.running_var",
+        "head.1.weight",
+        "head.1.bias"
+      ],
+      "predictions_equal": false,
+      "init_backbone_sha256_equal": false,
+      "init_cpu_rng_sha256_equal": false,
+      "data_order_sha256_equal": true,
+      "final_cuda_rng_sha256_equal": false,
+      "parameter_names_equal": true,
+      "gpu_equal": true,
+      "torch_version_equal": true,
+      "metrics_equal": false,
+      "passed": true
+    }
+  },
+  "data_sha256": "6ce1759b1a18e3328421d5d75fadcb316c449fcd7cec32820c8dafda71986c9e"
+}

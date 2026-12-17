@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\caption{Paired RankIC differences under three comparison designs for the industry case (16 seeds per arm, differences in units of $10^{-3}$). Plain pairing uses the same training seed to match data order. Matched pairing uses identical graph-attention architectures with real or daily-permuted industry labels (permutation seed 42; seeds 1 and 2 and the further controls are in Table~\ref{tab:controls} in Appendix~\ref{app:controls}). Under alignment, each extension inherits MASTER's initial backbone weights and dropout masks (Section~\ref{sec:design}). Permuted denotes a graph with industry labels shuffled within each day. The columns $p_t$ and $p_W$ give raw two-sided paired $t$ and signed-rank $p$-values. $\sigma_d$ is the paired SD, $r$ the rounded across-seed score correlation and $+$ the number of positive differences. In CSI300/CSI800 order the Holm-adjusted $p$-values are $(4.5\times10^{-6},2.4\times10^{-7})$ for real versus permuted (42), $(5.0\times10^{-8},3.0\times10^{-9})$ for aligned graph versus MASTER and $(0.34,0.48)$ for aligned permuted graph versus MASTER.}
+\label{tab:main}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrrrcrrrrrr}
+\toprule
+& & \multicolumn{6}{c}{CSI300} & & \multicolumn{6}{c}{CSI800} \\ \cmidrule(lr){3-8}\cmidrule(lr){10-15}
+Design & Comparison & $\Delta$ & $\sigma_d$ & $r$ & $+$ & $p_t$ & $p_W$ & & $\Delta$ & $\sigma_d$ & $r$ & $+$ & $p_t$ & $p_W$ \\
+\midrule
+Plain & Graph $-$ MASTER & +3.01 & 7.19 & $-$0.28 & 13 & 0.11 & 0.083 & & +2.47 & 6.00 & +0.51 & 10 & 0.12 & 0.18 \\
+ & Capacity $-$ MASTER & +0.86 & 6.37 & $-$0.04 & 8 & 0.60 & 0.60 & & $-$0.42 & 5.37 & +0.53 & 8 & 0.76 & 0.78 \\
+\addlinespace
+Matched & Real $-$ permuted (perm.\ 42) & +2.92 & 1.53 & +0.94 & 16 & $1.5\times10^{-6}$ & $3.1\times10^{-5}$ & & +3.08 & 1.25 & +0.98 & 16 & $6.0\times10^{-8}$ & $3.1\times10^{-5}$ \\
+\addlinespace
+Aligned & Graph $-$ MASTER & +2.92 & 1.03 & +0.97 & 16 & $1.0\times10^{-8}$ & $3.1\times10^{-5}$ & & +3.30 & 0.94 & +0.98 & 16 & $5.1\times10^{-10}$ & $3.1\times10^{-5}$ \\
+ & Permuted $-$ MASTER & $-$0.22 & 0.62 & +0.99 & 6 & 0.17 & 0.23 & & $-$0.09 & 0.47 & +1.00 & 8 & 0.48 & 0.90 \\
+ & Capacity $-$ MASTER & +0.17 & 0.64 & +0.99 & 13 & 0.30 & 0.039 & & $-$0.18 & 0.62 & +0.99 & 9 & 0.27 & 0.56 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\caption{Further arms of the industry case, with the same columns as Table~\ref{tab:main} (16 seeds per arm, differences in units of $10^{-3}$). Matched: further permutation seeds of the real-versus-permuted contrast. The input control uses the same MASTER architecture with industry-centred or original stock features. The industry indicator is a gated embedding without a graph. The fixed partition uses a fixed ordering based on stock codes to form random groups of the observed sizes; membership can change with the stock set or labels (Appendix~\ref{app:fixed}). $p_t$ and $p_W$ are raw two-sided paired $t$ and signed-rank $p$-values.}
+\label{tab:controls}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrrrcrrrrrr}
+\toprule
+& & \multicolumn{6}{c}{CSI300} & & \multicolumn{6}{c}{CSI800} \\ \cmidrule(lr){3-8}\cmidrule(lr){10-15}
+Design & Comparison & $\Delta$ & $\sigma_d$ & $r$ & $+$ & $p_t$ & $p_W$ & & $\Delta$ & $\sigma_d$ & $r$ & $+$ & $p_t$ & $p_W$ \\
+\midrule
+Matched & Real $-$ permuted (perm.\ 1) & +2.64 & 1.52 & +0.94 & 16 & $4.8\times10^{-6}$ & $3.1\times10^{-5}$ & & +3.12 & 1.29 & +0.98 & 16 & $7.5\times10^{-8}$ & $3.1\times10^{-5}$ \\
+ & Real $-$ permuted (perm.\ 2) & +3.03 & 1.60 & +0.94 & 16 & $1.6\times10^{-6}$ & $3.1\times10^{-5}$ & & +3.12 & 1.30 & +0.98 & 16 & $8.2\times10^{-8}$ & $3.1\times10^{-5}$ \\
+\addlinespace
+ Input control& Demeaned inputs $-$ MASTER & $-$28.50 & 4.88 & +0.03 & 0 & $3.2\times10^{-13}$ & $3.1\times10^{-5}$ & & $-$12.75 & 4.20 & +0.73 & 0 & $3.7\times10^{-9}$ & $3.1\times10^{-5}$ \\
+\addlinespace
+Aligned & Industry indicator $-$ MASTER & $-$1.60 & 0.35 & +1.00 & 0 & $1.1\times10^{-11}$ & $3.1\times10^{-5}$ & & $-$0.76 & 0.36 & +1.00 & 0 & $4.1\times10^{-7}$ & $3.1\times10^{-5}$ \\
+ & Fixed partition $-$ MASTER & +0.09 & 0.63 & +0.99 & 8 & 0.58 & 0.60 & & $-$0.17 & 0.53 & +0.99 & 6 & 0.21 & 0.27 \\
+ & Fixed partition $-$ permuted & +0.31 & 0.41 & +1.00 & 12 & 0.0087 & 0.011 & & $-$0.08 & 0.31 & +1.00 & 5 & 0.29 & 0.27 \\
+\bottomrule
+\end{tabular}}
+\end{table}

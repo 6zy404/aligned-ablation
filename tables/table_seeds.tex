@@ -1,0 +1,92 @@
+% Drop-in replacement for table_seeds.tex. Only the first float steps the table counter.
+\clearpage
+\begin{table}[p]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\caption[Training runs, dispersion and tests in financial prediction]{Training runs, dispersion and tests in financial prediction.
+The 25 studies exclude the row for this paper. We followed citation links from seven
+source papers in Semantic Scholar and OpenAlex, ran 21 keyword searches, searched
+arXiv and the web (September 2026), and used Wanfang for Chinese journals.
+We included empirical comparisons with readable experimental sections.
+Two AI tools coded the studies. The second may have seen the first coding.
+Before reconciliation, both agreed on the run category, spread, test presence
+and unit of inference for 17 of 25 studies. The author checked the ten discrepancies
+affecting counts against the sources and retained the original coding for four
+descriptive differences.}
+\label{tab:seeds}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}>{\raggedright\arraybackslash}p{0.135\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.32\linewidth-8\tabcolsep\relax}@{}}
+\toprule
+\textbf{Study} & \textbf{Setting} & \textbf{Runs} & \textbf{Spread} & \textbf{Test} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Cross-sectional stock ranking, same or adjacent data}} \\
+This paper & CSI300/800, 7 configs & 16 & yes & paired $t$, Wilcoxon, Holm, power; matched and aligned controls \\
+RankGLU \citep{xiao2026rankglu}$\dagger$ & CSI300/800 & 5 & yes & paired $t$ (seeds); daily $t$, Wilcoxon, DM--HAC on one seed \\
+Nystr\"om \citep{guo2026nystrom}$\dagger$ & CSI300/800; full A-share & 5 / 10 / 4 & yes & TOST, paired $t$ (seed level) \\
+Centering \citep{chen2026centering}$\dagger$ & CSI300, 5-min & 3 & yes & Holm, TOST, block bootstrap over dates \\
+\citet{chen2026csi1000}$\dagger$ & CSI1000, 5-min & 3 & yes & paired test (seeds); daily HAC \\
+GrifFinNet \citep{dai2025griffinnet}$\dagger$ & CSI300/800 & 5 & no & none \\
+StockMamba \citep{stockmamba2026}$\dagger$ & CSI300/800; S\&P500 & 5 & yes & paired $t$ on daily IC \\
+\citet{zhang2026crsp}$\dagger$ & CRSP cross-section & 1 & time-series CI & MCS; bootstrap Sharpe tests \\
+\citet{kwiatkowski2025evaluating}$\dagger$ & S\&P500 ranking losses & n.r. & no & none \\
+LambdaRankIC \citep{lin2026lambdarankic}$\dagger$ & monthly stocks, GBDT & n.r.\ (10 in simulation) & partly & none \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Benchmarks and platforms}} \\
+Qlib benchmark \citep{qlibbenchmarks}$\dagger$ & Qlib model table & 20 & yes & none \\
+QuantBench \citep{wang2025quantbench}$\dagger$ & China/US equities & n.r.\ (40+ in a diagnostic) & partly & none \\
+FinBench \citep{pederzoli2026finbench}$\dagger$ & EU/US, 5 universes & 3 & across years & none \\
+FinTSB \citep{hu2025fintsb}$\dagger$ & A-shares (anonymised) & n.r. & no & none \\
+\bottomrule
+\end{tabular}\par
+\medskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+\emph{Notes.} Spread records variation across runs (SD, error bars or a distribution plot).
+Across periods and across years denote time variation only.
+A time-series CI uses block bootstrap or HAC on the return series.
+Test refers to a difference between methods. n.r.\ means not reported.
+$\dagger$ Full text read.
+\end{minipage}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\textbf{\tablename~\thetable\ (continued)}\quad Training runs, dispersion and tests in financial prediction\par
+\medskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}>{\raggedright\arraybackslash}p{0.135\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.32\linewidth-8\tabcolsep\relax}@{}}
+\toprule
+\textbf{Study} & \textbf{Setting} & \textbf{Runs} & \textbf{Spread} & \textbf{Test} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Other financial settings}} \\
+Unstable Gains \citep{gradzki2026unstable}$\dagger$ & US stocks, crypto; DRL & 20 & yes & paired/unpaired permutation, Holm \\
+\citet{saidd2026controlled}$\dagger$ & multi-asset, multi-horizon & 3 & yes & Friedman; Wilcoxon with Holm; DM on two assets \\
+\citet{lin2026dependence}$\dagger$ & US equities, monthly & 10 (averaged) & time-series CI & DM with Newey--West, Holm \\
+\citet{saly2026deep}$\dagger$ & multi-asset futures & 50, best 10 averaged & across years & HAC $t$ vs.\ passive \\
+\citet{kaczmarczyk2022backtesting}$\dagger$ & Polish equities, classic ML & 1 then 100 & yes & none \\
+\citet{gu2020empirical}$\ddagger$ & US asset pricing & 10 (averaged) & no & monthly DM (HAC), Bonferroni \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Chinese-language journals, stock trend prediction and asset pricing}} \\
+\citet{wang2026multilayer}$\dagger$ & A-shares, multilayer GNN pricing & n.r. & no & none \\
+\citet{li2022hypergraph}$\dagger$ & A-shares, hypergraph trend & 3 & yes & none \\
+\citet{zhang2023dmmn}$\dagger$ & CSI300 trend, 5 periods & n.r. & across periods & none \\
+\citet{hao2024dhgcn}$\dagger$ & A-shares/US, hypergraph trend & n.r. & no & none \\
+\citet{yang2024business}$\dagger$ & A-shares, 2 stocks, GCN & n.r. & no & none \\
+\citet{tang2024autoencoder}$\dagger$ & A-shares, autoencoder pricing & n.r. & no & none \\
+\bottomrule
+\end{tabular}\par
+\medskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+\emph{Notes.} Spread records variation across runs (SD, error bars or a distribution plot).
+Across periods and across years denote time variation only.
+A time-series CI uses block bootstrap or HAC on the return series.
+Test refers to a difference between methods. n.r.\ means not reported.
+$\dagger$ Full text read.
+$\ddagger$ Relevant sections only. The ten-network average comes from Table~A.5 of NBER Working Paper w25398.
+The pairwise Diebold--Mariano tests come from Table~3 of the published version. MCS denotes a model confidence set and HAC means
+heteroskedasticity- and autocorrelation-consistent.
+\end{minipage}
+\end{table}
+\clearpage

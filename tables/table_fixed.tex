@@ -1,0 +1,25 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Persistence of the three groupings: share of the stock pairs grouped together
+on day $d$ that are still together on day $d+k$ (stocks present on both days).
+Training period: 2,979 days; test period: 611 days. Real: Shenwan level-1             % #27
+industries; Fixed: the fixed partition ($q=42$); Daily: the daily permutation (seed  % #59
+42), redrawn every day.}                                                             % #59
+\label{tab:fixed}
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{CSI300} & \multicolumn{3}{c}{CSI800} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Period & Grouping & $k=1$ & $k=21$ & $k=252$ & $k=1$ & $k=21$ & $k=252$ \\
+\midrule
+Training & Real  & 0.9998 & 0.9965 & 0.9584 & 0.9998 & 0.9959 & 0.9471 \\
+         & Fixed & 0.9151 & 0.8128 & 0.6191 & 0.8991 & 0.7623 & 0.6317 \\
+         & Daily & 0.0566 & 0.0566 & 0.0561 & 0.0498 & 0.0503 & 0.0499 \\
+\addlinespace
+Test     & Real  & 0.9998 & 0.9958 & 0.9337 & 0.9997 & 0.9926 & 0.8915 \\
+         & Fixed & 0.9967 & 0.9374 & 0.6347 & 0.9972 & 0.9496 & 0.5669 \\
+         & Daily & 0.0574 & 0.0578 & 0.0571 & 0.0476 & 0.0476 & 0.0474 \\
+\bottomrule
+\end{tabular}
+\end{table}

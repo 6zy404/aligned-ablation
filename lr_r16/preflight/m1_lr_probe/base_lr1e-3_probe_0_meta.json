@@ -1,0 +1,41 @@
+{
+ "tag": "base_lr1e-3_probe",
+ "seed": 0,
+ "lr": 0.001,
+ "epochs_run": 1,
+ "log_epochs": [
+  1
+ ],
+ "rng_restored": [
+  [
+   1,
+   true
+  ]
+ ],
+ "last_logged_equals_final": true,
+ "ric619": 0.01295987646369831,
+ "ric611": 0.012798183096763345,
+ "torch": "2.9.1+cu128",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "code": {
+  "master.py": "9984b81b7395f263656a7233988f5340",
+  "main.py": "d5072612e236348e483ad71be694bde2",
+  "base_model.py": "659f778944555e263e69122942c1f8cf",
+  "industry_graph.py": "f1fc8679a25178a0a51c027eabd71d62",
+  "run_lr.py": "3a5ad19e7ca4f73ee371f1bb822ab717"
+ },
+ "main_args": [
+  "--tag-suffix",
+  "_lr1e-3_probe",
+  "--epochs",
+  "1",
+  "--no-early-stop",
+  "--universe",
+  "csi300",
+  "--out-dir",
+  "results_LR300/probe",
+  "--seeds",
+  "0"
+ ],
+ "time": "2026-12-16T01:10:39"
+}

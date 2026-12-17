@@ -1,0 +1,39 @@
+\begin{table}[t]
+\centering
+\caption{Seed variance of RankIC under the unified protocol (16 seeds per configuration).}
+\label{tab:spectrum}
+\begin{tabular}{llcccc}
+\toprule
+& & \multicolumn{2}{c}{CSI300} & \multicolumn{2}{c}{CSI800} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model & Input & Mean & SD & Mean & SD \\
+\midrule
+GRU & 158 & 0.0551 & 0.0035 & 0.0507 & 0.0033 \\
+GRU & 221 & 0.0565 & 0.0045 & 0.0503 & 0.0044 \\
+LSTM & 158 & 0.0529 & 0.0028 & 0.0485 & 0.0027 \\
+LSTM & 221 & 0.0535 & 0.0043 & 0.0481 & 0.0034 \\
+Transformer & 158 & 0.0556 & 0.0032 & 0.0494 & 0.0036 \\
+Transformer & 221 & 0.0660 & 0.0039 & 0.0554 & 0.0033 \\
+MASTER & 221 & 0.0694 & 0.0045 & 0.0586 & 0.0049 \\
+\midrule
+SD range & & \multicolumn{2}{c}{0.0028--0.0045} & \multicolumn{2}{c}{0.0027--0.0049} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Seeds needed to detect a RankIC difference $\Delta$ (paired $t$-test, two-sided $\alpha=0.05$, power 0.8, exact noncentral $t$). CSI300/CSI800: median [min, max] over the 21 configuration pairs. The last three columns are for CSI300. Matched: the graph model with the real vs.\ a daily-permuted industry graph (permutation seed 42), same architecture and seed; this is the real-vs-permuted contrast, not a comparison with MASTER (with permutation seeds 1 and 2, $+0.002$ takes 7 and 8 seeds). Aligned: graph model vs.\ MASTER, with the graph model inheriting the initial weights and random-number streams of MASTER. Plain: graph model vs.\ MASTER with the same seed but without that alignment. These planning projections per arm hold dates fixed and use a single-test
+threshold. The search starts at three. Sensitivity to the observed SD is
+reported in Section~\ref{sec:precision}.}
+\label{tab:power}
+\begin{tabular}{lccccc}
+\toprule
+$\Delta$ & CSI300 & CSI800 & Matched & Aligned & Plain \\
+\midrule
++0.002 & 48 [10, 83] & 30 [12, 65] & 7 & 5 & 104 \\
++0.004 & 14 [5, 23] & 9 [5, 18] & 4 & 3 & 28 \\
++0.006 & 8 [4, 12] & 6 [4, 10] & 3 & 3 & 14 \\
++0.010 & 5 [3, 6] & 4 [3, 5] & 3 & 3 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Pre-specified forecasting experiment (16 seeds per arm, 336 input steps, 96 output steps). B: baseline PatchTST-style forecaster; P: plain same-seed extension; A: aligned extension, both with a gated MLP adapter. Scores are test MSE on the standardised scale (Adam, learning rate $10^{-4}$, 20 epochs). $r_P$, $r_A$: correlation across seeds of the extension's MSE with the baseline's. VR: $\mathrm{Var}(P-B)/\mathrm{Var}(A-B)$ with a Pitman--Morgan 95\% interval; Holm adjusts the two-sided $p$-values over the two datasets. $n_{80}$: planning projection of seeds per arm to detect a difference of 1\% of the baseline MSE with 80\% power (paired $t$, $\alpha=0.05$), plain / aligned.}
+\label{tab:forecast}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcrrccc}
+\toprule
+Dataset & Baseline MSE & $r_P$ & $r_A$ & VR [95\% CI] & Holm $p$ & $n_{80}$ \\
+\midrule
+ETTm1 & 0.4079 (0.0300) & 0.29 & 0.82 & 4.62 [1.75, 12.2] & $0.006$ & 634 / 139 \\
+Weather & 0.1543 (0.0024) & 0.91 & 0.97 & 2.82 [1.18, 6.78] & $0.022$ & 6 / 4 \\
+\bottomrule
+\end{tabular}
+\end{table}

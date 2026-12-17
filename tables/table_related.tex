@@ -1,0 +1,26 @@
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Studies that match random quantities across compared training runs. Reference: the design
+against which a gain from matching is measured. Gain: what is reported about that gain. A dash means
+that we found no such element in the sections we read}
+\label{tab:related}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.0cm}}
+\toprule
+Study & Setting & Matched across arms & Reference & Gain & Check of the coupling \\
+\midrule
+\citet{patterson2023empirical} & Reinforcement learning, agent with and without an auxiliary head & Recommended: separate streams for agent and environment, same initial weights & -- & Mechanism illustrated; not measured for this case & -- \\
+\addlinespace
+\citet{du2026silent} & Supervised training with probes inserted during training & Random draws and data cursor used by the probes kept apart from training & Probe-free run, same seed & Change in the compared difference; no variance ratio for an active module & Parameter hashes against the probe-free run \\
+\addlinespace
+\citet{golgiyaz2026global} & Molecular graph networks, virtual-node ablation & Initial weights of shared layers, with a zero-initialised update so that the extension starts as a copy; batch order and dropout masks within two pairs of arms & -- & SDs of single arms relative to a baseline & -- \\
+\addlinespace
+\citet{cortesi2026same} & Optimiser comparisons in volatility forecasting & Initial weights and data order; Transformer dropout seed & -- & Not measured (distances between optimisers relative to retraining) & Hashes of initial tensors and data permutations \\
+\addlinespace
+\citet{kamesh2026change} & Small neural networks, training changes & Data order; runs branched from a shared checkpoint & Independent runs & Variance ratios 0.8--1.6 (whole fine-tunes), 1.3--12 (branched) & -- \\
+\addlinespace
+This paper & Nested ablations of deep stock-ranking models; ViT adapter & Data order, backbone initial weights and dropout masks; module dropout on a private stream & Plain same-seed pairing & Variance ratios 27--100 on MASTER, GRU and Transformer; none detected on CIFAR-10 & Exact equality with the gate held at zero \\
+\bottomrule
+\end{tabular}
+\end{table}

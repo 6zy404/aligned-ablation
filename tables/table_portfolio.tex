@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Label-based portfolio scenarios averaged over 16 seeds. Annualisation,
+costs and cycle-end drawdowns are approximations. On every fifth trading day $t$ from the first test day (123 rebalances), the 30 highest-scored stocks (scores after the close of $t$) are bought at the close of $t+1$, equally weighted, and held to the next rebalance. Excess return is measured against the equal-weighted universe over the four days the label covers, with the fifth day of each holding period at zero excess. Ann.\ denotes annualised excess return. We compute the information ratio (IR) by dividing the mean per-rebalance excess return by its standard deviation and annualising the ratio. MDD is the maximum drawdown of compounded excess returns at cycle ends. TO denotes one-sided turnover per rebalance. Net denotes annualised excess return after the stated cost per side. Appendix~\ref{app:portfolio} gives the formulas and compares starting offsets.}
+\label{tab:portfolio}
+\begin{tabular}{lrrrrrr}
+\toprule
+Arm & Ann.\ (\%) & IR & MDD (\%) & TO (\%) & Net 10bp & Net 20bp \\
+\midrule
+\multicolumn{7}{l}{\emph{CSI300}} \\
+MASTER & 24.98 & 2.06 & $-$10.2 & 74.3 & 15.97 & 7.60 \\
+Graph model & 28.30 & 2.20 & $-$10.6 & 73.5 & 19.15 & 10.64 \\
+Permuted graph & 25.53 & 2.03 & $-$11.4 & 73.8 & 16.53 & 8.17 \\
+Graph model (aligned) & 27.34 & 2.21 & $-$9.8 & 73.9 & 18.21 & 9.72 \\
+Permuted graph (aligned) & 24.90 & 2.06 & $-$10.0 & 74.2 & 15.90 & 7.54 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{CSI800}} \\
+MASTER & 14.73 & 1.21 & $-$10.7 & 83.1 & 5.51 & $-$2.98 \\
+Graph model & 17.43 & 1.31 & $-$10.7 & 82.5 & 8.06 & $-$0.58 \\
+Permuted graph & 15.03 & 1.21 & $-$11.6 & 82.9 & 5.81 & $-$2.68 \\
+Graph model (aligned) & 17.64 & 1.38 & $-$9.3 & 82.7 & 8.24 & $-$0.43 \\
+Permuted graph (aligned) & 14.34 & 1.19 & $-$10.6 & 83.0 & 5.16 & $-$3.30 \\
+\bottomrule
+\end{tabular}
+\end{table}

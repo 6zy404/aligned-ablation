@@ -1,0 +1,44 @@
+{
+ "time": "2026-12-16 02:35:37",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "torch": "2.9.1+cu128",
+ "all_passed": true,
+ "checks": {
+  "default_path_unchanged_base": {
+   "ok": true,
+   "detail": "correct 4053 / 4053"
+  },
+  "logged_last_equals_final_base": {
+   "ok": true,
+   "detail": ""
+  },
+  "default_path_unchanged_full": {
+   "ok": true,
+   "detail": "correct 4031 / 4031"
+  },
+  "logged_last_equals_final_full": {
+   "ok": true,
+   "detail": ""
+  },
+  "logging_3_epochs_no_effect": {
+   "ok": true,
+   "detail": ""
+  },
+  "lr_takes_effect": {
+   "ok": true,
+   "detail": "epoch-1 lr 5e-05 vs 0.0005"
+  },
+  "gate_test_1e-3": {
+   "ok": true,
+   "detail": ""
+  },
+  "gate_test_3e-4": {
+   "ok": true,
+   "detail": ""
+  },
+  "gate_test_1e-4": {
+   "ok": true,
+   "detail": ""
+  }
+ }
+}

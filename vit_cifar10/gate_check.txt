@@ -1,0 +1,17 @@
+base s0 1/1 loss=1.817362 3.15s
+plain s0 1/1 loss=1.826524 3.08s
+base vs plain (g frozen at 0)
+  80/80 tensors differ; first: cls
+  data choices equal=True  backbone parameters equal=False  logits equal=False  final global CUDA RNG equal=False
+init s0 1/1 loss=1.815742 3.22s
+base vs init (g frozen at 0)
+  80/80 tensors differ; first: cls
+  data choices equal=True  backbone parameters equal=False  logits equal=False  final global CUDA RNG equal=False
+stream s0 1/1 loss=1.820954 3.03s
+base vs stream (g frozen at 0)
+  80/80 tensors differ; first: cls
+  data choices equal=True  backbone parameters equal=False  logits equal=False  final global CUDA RNG equal=True
+full s0 1/1 loss=1.817362 3.01s
+base vs full (g frozen at 0)
+  data choices equal=True  backbone parameters equal=True  logits equal=True  final global CUDA RNG equal=True
+PASS: zero-gate check

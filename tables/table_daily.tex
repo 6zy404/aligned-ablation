@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Percentage of same-method, different-seed pairs declared significantly different at the nominal 5\% level when a single pair of models is tested on its 611 daily IC or RankIC values (840 pairs per universe and metric: 7 configurations $\times$ 120 seed pairs). Brackets: seed-level 95\% bootstrap intervals, conditional on this test window. The size rows estimate DM rejection rates under a centred empirical
+null using circular blocks of $L$ days. The calibrated rows give the share of pairs rejected when the DM test is calibrated against that bootstrap distribution. Section~\ref{app:tests} describes both bootstraps.}
+\label{tab:daily}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{CSI300} & \multicolumn{2}{c}{CSI800} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test & IC & RankIC & IC & RankIC \\
+\midrule
+Daily $t$ & 28.7 [21.2, 36.3] & 31.1 [20.9, 41.7] & 23.0 [14.0, 32.1] & 40.1 [33.1, 46.6] \\
+Daily Wilcoxon & 28.2 [20.2, 36.1] & 30.2 [21.5, 39.4] & 25.1 [16.7, 33.6] & 36.7 [29.3, 43.1] \\
+DM with HAC (lag 5) & 7.3 [3.1, 12.4] & 8.1 [2.4, 15.8] & 7.4 [2.4, 14.0] & 16.0 [10.7, 21.6] \\
+\addlinespace
+DM size under the null, $L=10$ & 7.0 & 6.9 & 7.1 & 7.2 \\
+DM size under the null, $L=20$ & 6.2 & 6.2 & 6.3 & 6.3 \\
+DM, bootstrap-calibrated, $L=10$ & 4.5 [1.5, 8.5] & 5.1 [1.3, 10.4] & 5.7 [1.1, 11.3] & 11.3 [6.9, 15.7] \\
+DM, bootstrap-calibrated, $L=20$ & 5.7 [2.0, 10.4] & 6.9 [2.3, 13.3] & 6.2 [1.5, 11.8] & 12.9 [8.2, 18.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
