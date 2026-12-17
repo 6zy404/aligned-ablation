@@ -1,6 +1,6 @@
 # Aligned Ablations for Nested Deep Networks: How Much Do Shared Initial Weights and Dropout Masks Save?
 
-**Supplementary Material 2 · submitted to Knowledge-Based Systems**
+**Supplementary Material 2 · submitted to Knowledge-Based Systems** · repository: https://github.com/6zy404/aligned-ablation · archive: https://doi.org/10.5281/zenodo.25368077
 
 Start with the saved scores. The CPU workflow checks the 16 labelled tables in the December manuscript at the level described below. It needs no GPU, internet access, model weights or benchmark downloads once NumPy and pandas are installed. It writes to `recomputed/` and leaves the supplied reference files intact.
 
@@ -158,8 +158,8 @@ The script tests the zero gate, then runs five arms × 16 seeds × 30 epochs seq
 
 ## Licence and attribution
 
-This work adapts [MASTER](https://github.com/SJTU-DMTai/MASTER). The upstream MIT licence and copyright notice are preserved verbatim in [LICENSE-MASTER](LICENSE-MASTER).
+The contents of this package are released under the MIT licence in [LICENSE](LICENSE) (Copyright (c) 2026 Shaofei Wu and Zongyang Liu).
 
-Copyright (c) 2025 Data Management Technology and AI
+This work adapts [MASTER](https://github.com/SJTU-DMTai/MASTER). The upstream MIT licence and copyright notice (Copyright (c) 2025 Data Management Technology and AI) are preserved verbatim in [LICENSE-MASTER](LICENSE-MASTER) and continue to apply to the upstream material.
 
-That notice covers the upstream material. No separate licence is granted here for new contributions or third-party datasets. Access to the datasets remains subject to their respective providers' terms.
+Third-party datasets are not included. Access to them remains subject to their respective providers' terms.

@@ -1,0 +1,24 @@
+{
+  "title": "Replication package for \"Aligned Ablations for Nested Deep Networks: How Much Do Shared Initial Weights and Dropout Masks Save?\"",
+  "upload_type": "software",
+  "description": "Code, saved metrics and analysis scripts accompanying the manuscript \"Aligned Ablations for Nested Deep Networks: How Much Do Shared Initial Weights and Dropout Masks Save?\" submitted to Knowledge-Based Systems. See README.md for how to recompute every table without retraining.",
+  "creators": [
+    {
+      "name": "Wu, Shaofei",
+      "affiliation": "University of Toronto"
+    },
+    {
+      "name": "Liu, Zongyang",
+      "affiliation": "University of Toronto"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "ablation studies",
+    "random seeds",
+    "common random numbers",
+    "model comparison",
+    "stock ranking",
+    "deep learning"
+  ]
+}
