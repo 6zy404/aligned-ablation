@@ -1,15 +1,15 @@
 {
   "title": "Replication package for \"Aligned Ablations for Nested Deep Networks: How Much Do Shared Initial Weights and Dropout Masks Save?\"",
   "upload_type": "software",
-  "description": "Code, saved metrics and analysis scripts accompanying the manuscript \"Aligned Ablations for Nested Deep Networks: How Much Do Shared Initial Weights and Dropout Masks Save?\" submitted to Knowledge-Based Systems. See README.md for how to recompute every table without retraining.",
+  "description": "Training and analysis code, saved metrics, the aligned-ablation PyTorch package and analysis plans accompanying the manuscript \"Aligned Ablations for Nested Deep Networks: How Much Do Shared Initial Weights and Dropout Masks Save?\" submitted to Knowledge-Based Systems. The scripts reproduce or check numerical results from saved metrics without retraining; README.md lists the inputs and checks for each table covered.",
   "creators": [
     {
       "name": "Wu, Shaofei",
-      "affiliation": "University of Toronto"
+      "affiliation": "Wuhan Institute of Technology"
     },
     {
       "name": "Liu, Zongyang",
-      "affiliation": "University of Toronto"
+      "affiliation": "Wuhan Institute of Technology"
     }
   ],
   "license": "MIT",
